@@ -1,0 +1,186 @@
+/* Vista desktop theme. Everything is scoped to html.o_vista, so classic mode is untouched. */
+.o_vista {
+    --v-font: "Segoe UI", Selawik, "Open Sans", Tahoma, sans-serif;
+    --v-glass: linear-gradient(180deg, rgba(255,255,255,.62) 0, rgba(255,255,255,.26) 13px, rgba(120,170,205,.24) 14px, rgba(170,215,240,.34) 100%);
+    --v-face: linear-gradient(#f2f2f2 0, #ebebeb 48%, #dddddd 50%, #cfcfcf 100%);
+    --v-face-hot: linear-gradient(#eaf6fd 0, #d9f0fc 48%, #bee6fd 50%, #a7d9f5 100%);
+    --v-select: linear-gradient(#f2f9fe, #d6f0fd);
+}
+.o_vista body { font-family: var(--v-font); overflow: hidden; background: #0b3a52; }
+.o_vista .o_web_client > .o_action_manager { display: none; }
+
+/* ---- desktop ---- */
+.v_desktop { position: fixed; inset: 0; z-index: 1; font-family: var(--v-font); font-size: 13px; user-select: none; }
+.v_desktop button { font: inherit; }
+.v_wallpaper {
+    position: absolute; inset: 0;
+    background:
+        radial-gradient(60% 34% at 72% 78%, rgba(226,255,170,.75), transparent 70%),
+        radial-gradient(46% 60% at 88% 40%, rgba(120,220,120,.55), transparent 72%),
+        radial-gradient(70% 40% at 30% 88%, rgba(60,190,190,.7), transparent 70%),
+        conic-gradient(from 212deg at 64% 108%, transparent 0 24deg, rgba(255,255,255,.2) 36deg, transparent 50deg 62deg, rgba(190,255,220,.26) 78deg, transparent 96deg 110deg, rgba(255,255,255,.14) 122deg, transparent 138deg),
+        linear-gradient(160deg, #04283f 0, #0a5a78 42%, #1c8f8d 70%, #56b36b 100%);
+}
+.v_icons { position: absolute; inset: 10px auto 50px 8px; display: flex; flex-flow: column wrap; align-content: flex-start; gap: 4px; pointer-events: none; }
+.v_shortcut {
+    width: 84px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: auto;
+    background: none; border: 1px solid transparent; border-radius: 3px; color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; line-height: 1.2; font-size: 12px !important;
+}
+.v_shortcut span:last-child { max-width: 100%; overflow-wrap: anywhere; }
+.v_shortcut:hover { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); }
+.v_shortcut:focus { background: rgba(150,205,240,.36); border-color: rgba(205,235,255,.75); outline: 0; }
+.v_icon { width: 16px; height: 16px; flex: none; object-fit: contain; border-radius: 2px; }
+.v_shortcut .v_icon { width: 44px; height: 44px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.v_icon_font { display: inline-flex; align-items: center; justify-content: center; font-size: .75em; }
+.v_icon_blank { background: linear-gradient(#fff, #bcd9ec); border: 1px solid #5b87a5; }
+.v_gadgets { position: absolute; top: 18px; right: 18px; display: grid; gap: 18px; justify-items: center; pointer-events: none; }
+.v_clock { width: 128px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.55)); }
+.v_clock_rim { fill: #20282e; stroke: #cfdbe2; stroke-width: 2; }
+.v_clock_face { fill: #f7fafb; }
+.v_clock line { stroke: #26333b; stroke-width: 1.4; stroke-linecap: round; }
+.v_clock .v_hand_h { stroke-width: 3.6; }
+.v_clock .v_hand_m { stroke-width: 2.4; }
+.v_clock .v_hand_s { stroke: #c8371b; stroke-width: 1; }
+.v_calendar { width: 118px; text-align: center; color: #fff; border-radius: 6px; padding: 6px; background: linear-gradient(#f2844a, #c8451a 50%, #b23a12 51%, #d9632c); box-shadow: 0 3px 8px rgba(0,0,0,.5), inset 0 1px rgba(255,255,255,.5); }
+.v_calendar span { display: block; font-size: 12px; }
+.v_calendar b { display: block; font-size: 42px; font-weight: 300; line-height: 1.1; }
+
+/* ---- windows ---- */
+.v_stage { position: absolute; z-index: 1; isolation: isolate; inset: 0 0 40px; pointer-events: none; overflow: hidden; }
+.v_window {
+    position: absolute; display: flex; flex-direction: column; padding: 0 7px 7px; pointer-events: auto; user-select: text;
+    border: 1px solid rgba(20,40,55,.85); border-radius: 7px 7px 3px 3px; background: var(--v-glass), rgba(150,185,205,.35);
+    backdrop-filter: blur(9px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.55), 0 4px 14px rgba(0,0,0,.4);
+    transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+.v_window.v_active { background: var(--v-glass), rgba(95,165,205,.42); box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), 0 6px 26px rgba(0,0,0,.65); }
+.v_window.v_max { border-radius: 0; border-width: 0; padding: 0; background: linear-gradient(#4b5f6c, #1c2a33 14px, #16222a 15px, #2f4653); }
+.v_window.v_pending { visibility: hidden; }
+.v_window.v_min { visibility: hidden; opacity: 0; transform: translateY(46%) scale(.35); }
+.v_window.v_closing { opacity: 0; transform: scale(.93); pointer-events: none; }
+.v_window.v_moving .v_client { pointer-events: none; }
+.v_title { flex: none; height: 29px; display: flex; align-items: center; gap: 6px; padding-left: 2px; user-select: none; touch-action: none; }
+.v_title_text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #000; text-shadow: 0 0 8px #fff, 0 0 8px #fff, 0 0 12px #fff; }
+.v_max .v_title { padding-left: 8px; }
+.v_max .v_title_text { color: #fff; text-shadow: 0 1px 2px #000; }
+.v_controls { align-self: flex-start; display: flex; border: 1px solid rgba(25,45,60,.75); border-top: 0; border-radius: 0 0 5px 5px; box-shadow: 0 0 0 1px rgba(255,255,255,.4); overflow: hidden; }
+.v_controls button { position: relative; width: 28px; height: 18px; padding: 0; border: 0; border-right: 1px solid rgba(25,45,60,.55); background: linear-gradient(rgba(255,255,255,.65), rgba(255,255,255,.25) 48%, rgba(70,110,135,.35) 50%, rgba(190,225,240,.5)); }
+.v_controls button:hover { background: linear-gradient(#d3f0fd, #7cc6ea 48%, #2a8fc4 50%, #6fe0fb); }
+.v_controls .v_btn_close { width: 46px; border: 0; background: linear-gradient(#e9a99c, #cf6a56 48%, #b3341b 50%, #dd8a62); }
+.v_controls .v_btn_close:hover { background: linear-gradient(#fbc3b4, #ef6f52 48%, #d62d08 50%, #ffb04f); box-shadow: 0 0 10px #ff6b3d; }
+.v_controls button::before, .v_btn_close::after { content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box; translate: -50% -50%; }
+.v_btn_min::before { width: 11px; height: 4px; margin-top: 3px; background: #fff; border: 1px solid #45545e; }
+.v_btn_max::before { width: 11px; height: 9px; border: 1px solid #45545e; outline: 1px solid #fff; outline-offset: -2px; background: #7f97a5; }
+.v_max .v_btn_max::before { width: 9px; height: 8px; box-shadow: 3px -3px 0 -1px #fff, 3px -3px 0 0 #45545e; }
+.v_btn_close::before, .v_btn_close::after { width: 13px; height: 3px; background: #fff; rotate: 45deg; box-shadow: 0 0 1px 1px rgba(70,20,10,.55); }
+.v_btn_close::after { rotate: -45deg; box-shadow: none; }
+.v_client { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(30,55,70,.7); background: #fff; container-type: inline-size; }
+.v_max .v_client { border-width: 0; }
+.v_client > .o_action_manager { flex: 1; min-height: 0; overflow: hidden; }
+.v_client > .o_action_manager > .o_action { height: 100%; display: flex; flex-flow: column nowrap; overflow: hidden; }
+.v_client .o_action > .o_control_panel { flex: 0 0 auto; }
+.v_client .o_action .o_content { overflow: auto; height: 100%; }
+.v_edge { position: absolute; touch-action: none; }
+.v_edge_n, .v_edge_s { left: 10px; right: 10px; height: 7px; cursor: ns-resize; }
+.v_edge_e, .v_edge_w { top: 10px; bottom: 10px; width: 7px; cursor: ew-resize; }
+.v_edge_n { top: -3px; } .v_edge_s { bottom: 0; } .v_edge_e { right: 0; } .v_edge_w { left: 0; }
+.v_edge_ne, .v_edge_nw, .v_edge_se, .v_edge_sw { width: 12px; height: 12px; }
+.v_edge_ne { top: -2px; right: -2px; cursor: nesw-resize; } .v_edge_sw { bottom: 0; left: 0; cursor: nesw-resize; }
+.v_edge_nw { top: -2px; left: -2px; cursor: nwse-resize; } .v_edge_se { bottom: 0; right: 0; cursor: nwse-resize; }
+.v_snap { position: absolute; inset: 6px; z-index: 100000; border: 1px solid rgba(255,255,255,.8); border-radius: 6px; background: rgba(160,215,245,.35); }
+.v_snap_left { right: 50%; } .v_snap_right { left: 50%; }
+.v_flip .v_stage { perspective: 1700px; perspective-origin: 60% 35%; background: rgba(0,15,30,.55); pointer-events: auto; }
+.v_flip .v_window { cursor: pointer; transition: transform .3s ease, left .3s ease, top .3s ease, width .3s, height .3s; }
+.v_flip .v_window * { pointer-events: none !important; }
+
+/* ---- menu bar ---- */
+.v_menubar { flex: none; display: flex; flex-wrap: wrap; padding: 1px 4px; background: linear-gradient(#fdfeff, #e6edf7 50%, #d6dfee 51%, #e4ebf6); border-bottom: 1px solid #b6bccc; }
+.v_mi { padding: 3px 9px; border: 1px solid transparent; border-radius: 3px; background: none; color: #15242e; }
+.v_mi_app { font-weight: 600 !important; }
+.v_mi:hover, .v_mi:focus-visible, .v_mi.show { border-color: #9ac6e2; background: var(--v-select); outline: 0; }
+
+/* ---- taskbar ---- */
+.v_taskbar { position: absolute; z-index: 3; inset: auto 0 0; height: 40px; display: flex; align-items: center; gap: 4px; padding-left: 60px; color: #fff; background: linear-gradient(rgba(125,150,165,.92), rgba(45,62,72,.95) 48%, rgba(8,16,22,.97) 50%, rgba(28,45,55,.96)); box-shadow: inset 0 1px rgba(255,255,255,.45), 0 -1px #0a141a; }
+.v_orb { position: absolute; left: 6px; bottom: 0; width: 46px; height: 46px; padding: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; border: 1px solid #0b2737; border-radius: 50%; rotate: -4deg; background: radial-gradient(circle at 50% 18%, rgba(255,255,255,.9), rgba(255,255,255,.1) 45%, transparent 46%), radial-gradient(circle at 50% 100%, #49d3f5, #135a86 55%, #0a2b44); box-shadow: 0 0 5px rgba(0,0,0,.8), inset 0 0 4px rgba(255,255,255,.6); }
+.v_orb:hover { filter: brightness(1.25); box-shadow: 0 0 14px #7fe0ff; }
+.v_orb i { border-radius: 2px; background: #f26b3a; } .v_orb i:nth-child(2) { background: #8cc63f; } .v_orb i:nth-child(3) { background: #35a8e0; } .v_orb i:nth-child(4) { background: #fbc12d; }
+.v_quick { position: relative; flex: none; width: 26px; height: 26px; border: 1px solid transparent; border-radius: 3px; background: none; }
+.v_quick:hover { border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.2); }
+.v_quick::before, .v_quick_flip::after { content: ""; position: absolute; inset: 6px 4px; border: 1px solid #dff1fb; border-radius: 1px; background: linear-gradient(135deg, #7cc6ea, #1d6f9e); }
+.v_quick_flip::before { inset: 4px 9px 9px 4px; } .v_quick_flip::after { inset: 9px 4px 4px 9px; }
+.v_tasks { flex: 1; min-width: 0; display: flex; gap: 3px; margin-left: 6px; }
+.v_task { flex: 0 1 165px; min-width: 34px; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #fff; text-align: left; border: 1px solid rgba(0,0,0,.7); border-radius: 3px; background: linear-gradient(rgba(255,255,255,.32), rgba(255,255,255,.12) 48%, rgba(0,0,0,.18) 50%, rgba(255,255,255,.1)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+.v_task span:last-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.v_task:hover { background: linear-gradient(rgba(190,235,255,.6), rgba(110,190,225,.35) 48%, rgba(20,90,130,.45) 50%, rgba(90,215,250,.55)); }
+.v_task.v_active { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.35) 48%, rgba(0,0,0,.6) 50%, rgba(80,130,155,.5)); }
+.v_time { flex: none; width: 78px; margin-left: var(--v-tray, 200px); text-align: center; }
+.v_thumb { display: none; position: absolute; z-index: 4; bottom: 46px; overflow: hidden; pointer-events: none; border: 1px solid rgba(0,0,0,.8); border-radius: 5px; background: linear-gradient(rgba(130,160,178,.95), rgba(25,40,50,.95)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.6); }
+/* Odoo's own systray becomes the notification area */
+.o_vista .o_web_client > .o_navbar { position: fixed; right: 78px; bottom: 0; z-index: 2; background: none; }
+.o_vista .o_navbar .o_main_navbar { height: 40px; min-width: 0; padding: 0; border: 0; background: none; }
+.o_vista .o_main_navbar > :not(.o_menu_systray) { display: none !important; }
+.o_vista .o_main_navbar { --NavBar-entry-color: #fff; --NavBar-entry-color--hover: #fff; --NavBar-entry-backgroundColor--hover: rgba(255,255,255,.22); --NavBar-entry-backgroundColor--focus: rgba(255,255,255,.22); }
+.o_vista .o_menu_systray, .o_vista .o_menu_systray :is(button, .dropdown-toggle):not(:hover) { background: none !important; }
+.o_vista .o_menu_systray { align-items: center; background: none !important; }
+.o_vista .o_menu_systray button, .o_vista .o_menu_systray .oi { color: #fff; }
+.o_vista .o-mail-ChatHub { --mail-ChatHub-bubbles-bottom: 44px; }
+.o_vista .o-mail-ChatWindow { margin-bottom: 40px; }
+
+/* ---- start menu and context menu ---- */
+.v_start { position: absolute; z-index: 4; left: 0; bottom: 41px; width: 430px; height: min(520px, 100vh - 60px); display: flex; gap: 8px; padding: 8px; border: 1px solid #0a141a; border-radius: 7px 7px 0 0; background: linear-gradient(rgba(140,170,188,.92), rgba(22,38,48,.95) 40%, rgba(12,26,35,.96)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4), 0 0 18px rgba(0,0,0,.6); }
+.v_start_left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.v_start_list { flex: 1; overflow: auto; padding: 5px; background: #fff; border: 1px solid #16242d; border-radius: 4px; color: #111; }
+.v_start_list p { padding: 10px; color: #555; }
+.v_start_item { width: 100%; display: flex; align-items: center; gap: 9px; padding: 4px 6px; text-align: left; color: inherit; border: 1px solid transparent; border-radius: 3px; background: none; }
+.v_start_item .v_icon { width: 26px; height: 26px; }
+.v_start_item small { display: block; color: #6a7780; }
+.v_start_item:hover, .v_start_item.v_selected { border-color: #99cfee; background: var(--v-select); }
+.v_start_search { padding: 5px 9px; border: 1px solid #16242d; border-radius: 3px; background: #fff; color: #111; font-style: italic; }
+.v_start_right { width: 150px; display: flex; flex-direction: column; align-items: stretch; color: #fff; }
+.v_start_right b { padding: 6px 8px; font-weight: 600; }
+.v_avatar { width: 58px; height: 58px; margin: -30px auto 0; object-fit: cover; border: 4px solid rgba(205,230,242,.85); border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.v_start_right button { padding: 6px 8px; text-align: left; color: #fff; border: 1px solid transparent; border-radius: 3px; background: none; }
+.v_start_right button:hover { border-color: rgba(255,255,255,.4); background: rgba(150,210,240,.28); }
+.v_start_right .v_classic { margin-top: auto; }
+.v_context { position: absolute; z-index: 5; min-width: 210px; padding: 3px; border: 1px solid #979797; background: linear-gradient(90deg, #e9edf0 27px, #fff 28px, #f5f5f5 29px); box-shadow: 3px 3px 5px rgba(0,0,0,.45); }
+.v_context button { display: block; width: 100%; padding: 3px 10px 3px 34px; text-align: left; color: #111; border: 1px solid transparent; border-radius: 3px; background: none; }
+.v_context button:hover:enabled { border-color: #aed8ee; background: linear-gradient(rgba(232,246,253,.8), rgba(196,232,250,.8)); }
+.v_context button:disabled { color: #8c8c8c; }
+.v_context hr { margin: 3px 0 3px 30px; border-color: #b5b5b5; }
+
+/* ---- Odoo widgets, Aero style ---- */
+.o_vista:not(.v_dark) .o_control_panel { background: linear-gradient(#fbfdfe, #e3eef5 50%, #d3e3ed 51%, #dfebf2); border-bottom: 1px solid #a3b9c6; }
+.o_vista .btn { border-radius: 3px; }
+.o_vista:not(.v_dark) :is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary) { color: #111; border: 1px solid #707070; background: var(--v-face); box-shadow: inset 0 0 0 1px rgba(255,255,255,.75); }
+.o_vista:not(.v_dark) .btn-primary { border-color: #2c628b; background: linear-gradient(#e3f4fc 0, #c9e9f9 48%, #a5d8f1 50%, #8ccbea 100%); }
+.o_vista:not(.v_dark) :is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):is(:hover, :focus-visible) { color: #111; border-color: #3c7fb1; background: var(--v-face-hot); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 0 5px #7fd3f7; }
+.o_vista:not(.v_dark) :is(.btn-primary, .btn-secondary, .btn-outline-primary, .btn-outline-secondary):is(:active, .active) { color: #111; border-color: #2c628b; background: linear-gradient(#cfe9f6, #a3d4ec 48%, #7bbfe0 50%, #6cb3d6); }
+.o_vista .dropdown-menu { font-family: var(--v-font); border: 1px solid #979797; border-radius: 2px; box-shadow: 3px 3px 5px rgba(0,0,0,.4); }
+.o_vista:not(.v_dark) .dropdown-item:is(:hover, .focus):not(.disabled) { color: #111; border-radius: 3px; background: var(--v-select); box-shadow: inset 0 0 0 1px #aed8ee; }
+.o_vista:not(.v_dark) .o_list_table thead th { background: linear-gradient(#fff 0, #fbfcfd 50%, #f1f3f6 51%, #f4f6f8); color: #3a5a7c; font-weight: 400; border-bottom: 1px solid #d5d5d5; }
+.o_vista:not(.v_dark) .o_list_table tbody tr.o_data_row:hover > td { background: linear-gradient(#f6fbfe, #e4f4fd); color: #111; }
+.o_vista .o_kanban_record { border-radius: 3px; }
+.o_vista .modal-content { padding: 0 7px 7px; border: 1px solid rgba(20,40,55,.9); border-radius: 7px 7px 3px 3px; background: var(--v-glass), rgba(125,175,205,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 8px 30px rgba(0,0,0,.65); }
+.o_vista .modal-header { min-height: 30px; padding: 4px 2px 4px 6px; border: 0; background: none; color: #000; }
+.o_vista .modal-title { font-size: 13px; font-weight: 400; color: #000; text-shadow: 0 0 8px #fff, 0 0 10px #fff; }
+.o_vista .modal-body { border: 1px solid rgba(30,55,70,.7); border-bottom: 0; background-color: #fff; }
+.o_vista:not(.v_dark) .modal-footer { border: 1px solid rgba(30,55,70,.7); border-top-color: #dfdfdf; border-radius: 0; background: #f0f0f0; }
+.o_vista .modal-header .btn-close { width: 44px; height: 18px; margin: -4px 0 0 auto; padding: 0; opacity: 1; border-radius: 0 0 5px 5px; background-color: #c4452c; box-shadow: inset 0 8px rgba(255,255,255,.35), 0 0 0 1px rgba(40,20,20,.6); }
+.o_vista:not(.v_dark) .o_notification { border-radius: 7px; border: 1px solid #767676; background: linear-gradient(#fff, #e4e5f0); color: #333; box-shadow: 2px 3px 6px rgba(0,0,0,.45); }
+.o_vista:not(.v_dark) .v_client ::-webkit-scrollbar { width: 16px; height: 16px; }
+.o_vista:not(.v_dark) .v_client ::-webkit-scrollbar-track { background: linear-gradient(90deg, #e3e3e3, #f3f3f3); }
+.o_vista:not(.v_dark) .v_client ::-webkit-scrollbar-thumb { border: 1px solid #8f8f8f; border-radius: 3px; background: linear-gradient(90deg, #f5f5f5, #e6e6e6 48%, #d0d0d0 50%, #dcdcdc); }
+.o_vista:not(.v_dark) .v_client ::-webkit-scrollbar-thumb:hover { border-color: #3c7fb1; background: linear-gradient(90deg, #e3f4fc, #c7e8f8 48%, #a2d6f0 50%, #b8e2f5); }
+
+@media (prefers-reduced-motion: reduce) { .v_window, .v_flip .v_window { transition: none; } }
+@media print { .v_taskbar, .v_wallpaper, .v_icons, .v_gadgets, .v_title, .v_menubar, .o_vista .o_navbar { display: none !important; } .v_window:not(.v_active) { display: none; } .v_desktop, .v_stage, .v_window { position: static; } }
+
+/* ---- dark mode: Aero glass around Odoo's own dark widgets ---- */
+.v_dark .v_client, .v_dark .modal-body { background-color: #26272b; }
+.v_dark .o_control_panel { background: linear-gradient(#4a5259, #30363b 50%, #23282c 51%, #2d3338); border-bottom: 1px solid #111; }
+.v_dark .v_menubar { background: linear-gradient(#59626a, #3b4248 50%, #2b3035 51%, #373e43); border-color: #15181a; }
+.v_dark .v_mi { color: #eef4f8; }
+.v_dark .v_mi:is(:hover, :focus-visible, .show) { background: rgba(150,215,245,.25); }
+.v_dark .o_list_table thead th { background: linear-gradient(#444b51, #343a3f 50%, #2a2f33 51%, #31373b); }
+.v_dark .modal-footer { background: #303236; }
+.o_vista :is(.o_searchview .btn, .o_searchview_dropdown_toggler) { border: 0 !important; background: none !important; box-shadow: none !important; }
