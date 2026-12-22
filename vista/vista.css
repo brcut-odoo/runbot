@@ -184,3 +184,7 @@
 .v_dark .o_list_table thead th { background: linear-gradient(#444b51, #343a3f 50%, #2a2f33 51%, #31373b); }
 .v_dark .modal-footer { background: #303236; }
 .o_vista :is(.o_searchview .btn, .o_searchview_dropdown_toggler) { border: 0 !important; background: none !important; box-shadow: none !important; }
+/* the pill around the search box draws the border, so both ends match */
+.o_vista .o_cp_searchview { border: 1px solid var(--o-border-color, var(--o-bs-input-border-color, #8e8f8f)); background: var(--o-view-background-color, #fff); }
+.o_vista .o_cp_searchview:has(.o_searchview:focus-within) { border-color: var(--o-bs-input-focus-border-color, #3c7fb1); }
+.o_vista .o_cp_searchview > .o_searchview { border: 0 !important; background: none !important; }

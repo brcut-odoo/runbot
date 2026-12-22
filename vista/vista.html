@@ -1,0 +1,9 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/brcut-odoo/runbot@main/vista/vista.css"/>
+<script type="module">
+    const xhr = new XMLHttpRequest();
+    xhr.open("GET", "https://cdn.jsdelivr.net/gh/brcut-odoo/runbot@main/vista/vista.js", false);
+    xhr.send();
+    const deps = [...xhr.responseText.matchAll(/ from "(.*)";$/gm)].map((match) => match[1]);
+    const code = xhr.responseText.replace(/^import (\{[^}]*\}) from (".*");/gm, "const $1 = require($2);");
+    odoo.define("@vista_desktop/vista", deps, new Function("require", code));
+</script>
